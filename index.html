@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinePro Equipment Tracker</title>
+    <meta name="description" content="Professional equipment tracking system for cinema production companies">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQ2luZVBybyBFcXVpcG1lbnQgVHJhY2tlciIsInNob3J0X25hbWUiOiJDaW5lUHJvIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxZjIxMjEiLCJ0aGVtZV9jb2xvciI6IiMyMTgwOGQiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTWpRaUlHaGxhV2RvZEQwaU1qUWlJSFpwWlhkQ2IzZzlJakFnTUNBeU5DQXlOQ0lnWm1sc2JEMGlJekkxT0RObFpDSStQSEJoZEdnaVpEMGlUVGd3TVNCVGJUUWdOVUV6TGpNeWJEa3VOVGd3TkRBNU1DQXlMalEwTGpVMk1UYzNNamN5TGpBMk1ERTRNWE15TGpNeE9UQTFMalEwYUxRZ2RqZzJjMlEwTXkwek1tZ3pMallnZGpndE1TMDBORGgwUVRjMU1pNDNNalFnTnpVeUxqY3lOQ0F3SURBd01TMHVORGc0YUMwNExqVTRNRFF3T1MweUxqUTBWakU0YUMweWRqUkJNamN1TXprME1EZ3lJREkzTGprNU5EQTRNaUF3SURFZ01DMHVPVEkwSUdRMExqRXlJQzAxTGpJNGJEY3VORFV0TWk0ek0ybERNakU0TGprdU1ETWdNak5qT1M0ek56a3RORGt1T1RFdE5EWXVPRFF0T1RFdU9EQXROems0TVM0eUlHTXVNelF0TVRZNElDNHhOU0F0TkRJNExqa3pJUzQzTVMweU1UUnRNemN1TVRZdE5UZ3VNVGd6TUdFeE5EWXVPVEV6SURFMk9TNDVOamNnTUNBeExqWXpOVEV0TGk0ME5tUmhRVEl5TGpNeE1qVXhJREZpTVM0MU5qSTJOeUF4TGpVMk1qWTNJREUzTVN1M05qYzRkakpUUVRRNUxqZzJOakUwSURVd0xqZ3hORGN1TXpJZ05URXVORGhCTkRrdU9EWTJNVFFnTkRrdU9EWTJNVFFnTUNBd01TQTJOeTQyTWpNM05DQTJPUzQyTnpjMFFXeHNJREV4TVMwdU9USTBRMkl6TGpJeU1UUXRMakl6TkRNZ05TNDNORGd0TWk0ME5qazJJRFlnTkVwdE1qUXRNakZvTFRCMmRHa3lkejF6TUc1eFlqRkxNaTQ0TW5rek5DNDFiVEUzTnk0NU1qTmtJREExYUMwMWRqTm1iVFlnZGpOdU1YbzFNblIzTFRkM2JWaDFkVEIzTkRJZ05qVXRPREUzTkRWS05GZzFJaTgrUEhCaGRHZ2daRDBpUkVFK2JVZzNVRkJxYkZsU1FVVTFPRFl4ZEZCTGRuRkZZWGgwUVUxT1p6SkVWVWR4TnpWRFZ6RXhVMlY0UkZFelJsQTVRalJKV0dFemFrSnZSbHBNZGpreWNqWkJjbGxQV0hGc1VXNDBjR3Q2WkZjclVuUnFTa2xNVVRkT1ptYzNkWGhRVUVNeWNYUllUMGxNZVRaUWFVMXZWVlI0TjBoMGVFa3lSazl4Ym0xNlIwSk5hRlkzZDJSbldsTmxXR2h6ZWxaaU9ERk5OVmMxVUdGRlFUSlhkMmhEUVU1dVozbGhWMGQ1WldaVVNXNVhSRnBNZUc4M01GZGxSRU53YVRBNVdYWXpabGRxY1hSUGJTOTBhRk01UWsxelltSktXbWhoWkdGbGJEVklZaTlUTlVNNU1YcGhTVFEzVHpkU2VqUlVVa2RQYUU5eE4yMDBaM2R6YTJOaGJVTlNPVGx1VjNSMUt5dGhNR055ZURka2FXRXZhRXBQVGxkMU1ESm5JajQ4TDNCaGRHZytQQzl6ZG1jKyIsInNpemVzIjoidW5yZXN0cmljdGVkIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+    <meta name="theme-color" content="#21808d">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzI1ODNlZCI+PHBhdGggZD0iTTgwMSBTbTQgNUEzLjMybDkuNTgwNDA5MiAyLjQ0LjU2MTc3MjcyLjA2MTE4MXMyLjMxOTA1LjQ0aDQgdjg2c2Q0My0zMmgzLjYgdjgtMS00NGhBNzUyLjcyNCA3NTIuNzI0IDAgMDAxLS40ODhoLS44LjU4MDQwOTItMi40NGJWMTZ2MnYyMUE3Mi43MjQgNzIuNzI0IDAgMDEtLjkyNGQ0LjEyLTUuMjhsNy40NS0yLjMzYzIxOC45LjAzIDIzYzkuMzc5dDQ5LjkxdDQ2Ljg0dDkxLjgwdDc5ODEuMmMuMzQtMTY4Ljc1LTQyOC45MXMuNzEtMjE0bTM3LjE2LTU4LjE4MzBhMTQ2LjkxMyAxNjkuOTY3IDAgMS42MzUxLS40NmRhQTIyLjMxMjUxIDFiMS41NjI2NyAxLjU2MjY3IDE3MS43Njc4djJTQTQ5Ljg2NjE0IDUwLjgxNC43MiA1MS40OEE0OS44NjYxNCA0OS44NjYxNCAwIDAwMSA2Ny42MjM3NCA2OS42NzdEQWxsIDExMS0uOTI0QzIzLjIyMTQtLjIzNDMgNS43NDgtMi40Njk2IDYgNEptMjQtMjFoLTB2dGkydjl3c05ueTFMMi44MnkzNC41bTE3Ny45MjNkIDAgNWgtNXYzbTYgdjNuMXo1MnQzLTdtbVh1dDB3NDIgNjUtODE3NDVKNFg1Ii8+PHBhdGggZD0iREE+bUc3UEJqbFlSQUU1ODYxdFBLdnFFYXh0QU1Oayk9RFVHcTc1Q1cxMVNleFJRdE1QOWJUSUhhM2pCb0ZabTZyJhI2QXJsT1hxbFFuNHBrJmRXK1J0aklMUTdOZmc3dXhQUEM2cXRYUE5MQTE2UGlNb1VUeDdIdHhJMkZPcW5telAR0JNaFY3d2RnWlNlWGhzelZpODFNNVc1UGFGQTJXd2hDQU5uZ3lhV0d5ZWZUSW5XRFpMeG83MFdlRENwaTA5WXYzZldqcXRPbS90aE85Qk1zQmJKWmhmYWZhZWVsNUhiL1M1Qzkxcm1JNE83UnE0VFJHTmhPcTdtNDRnd3NrY2FtQ1I5OW5XdHUrK2EwY3J4N2RpYS9oSlBOV3UwMmcgaWl1Ij4+PC9wYXRoNXI+PC9zdmc+">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__brand">
+                    <h1 class="header__title">CinePro Equipment Tracker</h1>
+                </div>
+                <nav class="header__nav">
+                    <button class="btn btn--secondary btn--sm nav-btn" data-section="dashboard">Dashboard</button>
+                    <button class="btn btn--secondary btn--sm nav-btn" data-section="scanner">Scanner</button>
+                    <button class="btn btn--secondary btn--sm nav-btn" data-section="equipment">Equipment</button>
+                    <button class="btn btn--secondary btn--sm nav-btn" data-section="users">Users</button>
+                    <button class="btn btn--secondary btn--sm nav-btn" data-section="history">History</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section section--active">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Equipment Overview</h2>
+                    <p class="section__subtitle">Real-time status of all cinema equipment</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="total-equipment">0</div>
+                        <div class="stat-card__label">Total Equipment</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="available-equipment">0</div>
+                        <div class="stat-card__label">Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="checked-out-equipment">0</div>
+                        <div class="stat-card__label">Checked Out</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__value" id="maintenance-equipment">0</div>
+                        <div class="stat-card__label">In Maintenance</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions__grid">
+                        <button class="btn btn--primary quick-action-btn" data-section="scanner">
+                            <span class="quick-action-btn__icon">📱</span>
+                            Scan QR Code
+                        </button>
+                        <button class="btn btn--outline quick-action-btn" data-section="equipment">
+                            <span class="quick-action-btn__icon">📋</span>
+                            View Equipment
+                        </button>
+                        <button class="btn btn--outline quick-action-btn" data-section="history">
+                            <span class="quick-action-btn__icon">📊</span>
+                            View History
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recent-activity-list">
+                        <!-- Recent transactions will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scanner Section -->
+        <section id="scanner" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2>QR Code Scanner</h2>
+                    <p class="section__subtitle">Point camera at equipment QR code</p>
+                </div>
+                
+                <div class="scanner-container">
+                    <div class="scanner-viewer" id="scanner-viewer">
+                        <div class="scanner-placeholder">
+                            <div class="scanner-placeholder__icon">📷</div>
+                            <p>Click "Start Scanner" to begin</p>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-controls">
+                        <button class="btn btn--primary" id="start-scanner">Start Scanner</button>
+                        <button class="btn btn--secondary" id="stop-scanner" style="display: none;">Stop Scanner</button>
+                        <button class="btn btn--outline" id="switch-camera" style="display: none;">Switch Camera</button>
+                    </div>
+                    
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    <button class="btn btn--outline" id="upload-image">Upload QR Image</button>
+                </div>
+
+                <div class="scan-result" id="scan-result" style="display: none;">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Equipment Found</h3>
+                            <div id="scanned-equipment-info"></div>
+                            <div class="scan-actions">
+                                <button class="btn btn--primary" id="checkout-btn" style="display: none;">Check Out</button>
+                                <button class="btn btn--success" id="checkin-btn" style="display: none;">Check In</button>
+                                <button class="btn btn--secondary" id="scan-another">Scan Another</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipment Section -->
+        <section id="equipment" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Equipment Management</h2>
+                    <p class="section__subtitle">View and manage all cinema equipment</p>
+                </div>
+                
+                <div class="equipment-controls">
+                    <div class="search-box">
+                        <input type="text" class="form-control" id="equipment-search" placeholder="Search equipment...">
+                    </div>
+                    <div class="filter-controls">
+                        <select class="form-control" id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Camera">Camera</option>
+                            <option value="Lighting">Lighting</option>
+                            <option value="Audio">Audio</option>
+                            <option value="Support">Support</option>
+                        </select>
+                        <select class="form-control" id="status-filter">
+                            <option value="">All Status</option>
+                            <option value="Available">Available</option>
+                            <option value="Checked Out">Checked Out</option>
+                            <option value="In Maintenance">In Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="equipment-grid" id="equipment-grid">
+                    <!-- Equipment cards will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2>User Management</h2>
+                    <p class="section__subtitle">View users and their current equipment</p>
+                </div>
+                
+                <div class="users-grid" id="users-grid">
+                    <!-- User cards will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Transaction History</h2>
+                    <p class="section__subtitle">Complete log of all equipment movements</p>
+                </div>
+                
+                <div class="history-controls">
+                    <input type="text" class="form-control" id="history-search" placeholder="Search transactions...">
+                    <select class="form-control" id="action-filter">
+                        <option value="">All Actions</option>
+                        <option value="Check Out">Check Out</option>
+                        <option value="Check In">Check In</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+
+                <div class="history-list" id="history-list">
+                    <!-- Transaction history will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal__overlay">
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h3>Check Out Equipment</h3>
+                    <button class="modal__close" data-modal="checkout-modal">&times;</button>
+                </div>
+                <div class="modal__body">
+                    <div id="checkout-equipment-info"></div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-user">Select User</label>
+                        <select class="form-control" id="checkout-user">
+                            <option value="">Choose a user...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-location">Location</label>
+                        <input type="text" class="form-control" id="checkout-location" placeholder="Where is this equipment going?">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-expected-return">Expected Return Date</label>
+                        <input type="date" class="form-control" id="checkout-expected-return">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-notes">Notes</label>
+                        <textarea class="form-control" id="checkout-notes" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" data-modal="checkout-modal">Cancel</button>
+                    <button class="btn btn--primary" id="confirm-checkout">Confirm Check Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkin Modal -->
+    <div id="checkin-modal" class="modal hidden">
+        <div class="modal__overlay">
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h3>Check In Equipment</h3>
+                    <button class="modal__close" data-modal="checkin-modal">&times;</button>
+                </div>
+                <div class="modal__body">
+                    <div id="checkin-equipment-info"></div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkin-location">Return Location</label>
+                        <input type="text" class="form-control" id="checkin-location" placeholder="Where is this equipment being stored?">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkin-condition">Condition</label>
+                        <select class="form-control" id="checkin-condition">
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                            <option value="Needs Repair">Needs Repair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="checkin-notes">Notes</label>
+                        <textarea class="form-control" id="checkin-notes" placeholder="Any issues or comments..."></textarea>
+                    </div>
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" data-modal="checkin-modal">Cancel</button>
+                    <button class="btn btn--success" id="confirm-checkin">Confirm Check In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Detail Modal -->
+    <div id="equipment-detail-modal" class="modal hidden">
+        <div class="modal__overlay">
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h3>Equipment Details</h3>
+                    <button class="modal__close" data-modal="equipment-detail-modal">&times;</button>
+                </div>
+                <div class="modal__body" id="equipment-detail-content">
+                    <!-- Equipment details will be populated here -->
+                </div>
+                <div class="modal__footer">
+                    <button class="btn btn--secondary" data-modal="equipment-detail-modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
